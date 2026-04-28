@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>横版卷轴平台跳跃游戏</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background-color: #1a1a2e;
+            font-family: 'Arial', sans-serif;
+        }
+        
+        #gameContainer {
+            position: relative;
+            border: 4px solid #4a4a6a;
+            border-radius: 8px;
+            background-color: #16213e;
+        }
+        
+        #gameCanvas {
+            display: block;
+            background-color: #5c94fc;
+            border-radius: 4px;
+        }
+        
+        #startScreen, #gameOverScreen {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            background-color: rgba(22, 33, 62, 0.9);
+            color: white;
+            text-align: center;
+            z-index: 10;
+        }
+        
+        #startScreen h1, #gameOverScreen h1 {
+            font-size: 48px;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+        }
+        
+        #startScreen p, #gameOverScreen p {
+            font-size: 20px;
+            margin-bottom: 30px;
+            line-height: 1.6;
+        }
+        
+        .btn {
+            padding: 15px 40px;
+            font-size: 24px;
+            background-color: #e94560;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        
+        .btn:hover {
+            background-color: #ff6b6b;
+        }
+        
+        .hidden {
+            display: none !important;
+        }
+        
+        #instructions {
+            margin-top: 40px;
+            font-size: 16px;
+            color: #a0a0c0;
+        }
+    </style>
+</head>
+<body>
+    <div id="gameContainer">
+        <canvas id="gameCanvas" width="800" height="600"></canvas>
+        
+        <div id="startScreen">
+            <h1>横版卷轴平台跳跃游戏</h1>
+            <p>一个类似超级玛丽的经典平台游戏<br>使用方向键或WASD移动，空格键跳跃</p>
+            <button class="btn" id="startButton">开始游戏</button>
+            <div id="instructions">
+                <p>操作说明：</p>
+                <p>← → 或 A D：左右移动</p>
+                <p>↑ 或 W 或 空格：跳跃</p>
+                <p>踩踏敌人获得分数</p>
+                <p>收集金币增加分数</p>
+            </div>
+        </div>
+        
+        <div id="gameOverScreen" class="hidden">
+            <h1 id="gameOverTitle">游戏结束</h1>
+            <p id="finalScore">最终分数：0</p>
+            <button class="btn" id="restartButton">重新开始</button>
+        </div>
+    </div>
+    
+    <script src="js/config.js"></script>
+    <script src="js/engine.js"></script>
+    <script src="js/input.js"></script>
+    <script src="js/physics.js"></script>
+    <script src="js/player.js"></script>
+    <script src="js/map.js"></script>
+    <script src="js/enemy.js"></script>
+    <script src="js/item.js"></script>
+    <script src="js/camera.js"></script>
+    <script src="js/ui.js"></script>
+    <script src="js/gameStates.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>
