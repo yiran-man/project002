@@ -21,8 +21,8 @@ class Physics {
      * 移动实体并处理碰撞
      */
     static moveAndCollide(entity, map, deltaTime) {
-        // 水平移动
-        entity.x += entity.velocityX * deltaTime;
+        // 水平移动（不使用deltaTime，速度单位为像素/帧）
+        entity.x += entity.velocityX;
         
         // 检查水平碰撞
         const horizontalCollision = this.checkHorizontalCollision(entity, map);
@@ -39,8 +39,8 @@ class Physics {
             entity.velocityX = 0;
         }
         
-        // 垂直移动
-        entity.y += entity.velocityY * deltaTime;
+        // 垂直移动（不使用deltaTime，速度单位为像素/帧）
+        entity.y += entity.velocityY;
         
         // 检查垂直碰撞
         const verticalCollision = this.checkVerticalCollision(entity, map);

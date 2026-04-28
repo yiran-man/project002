@@ -79,6 +79,8 @@ class Player {
             if (tile && Physics.isSolidTile(tile.type)) {
                 // 找到地面，设置玩家在地面上方
                 this.y = y * map.tileSize - this.height;
+                // 标记玩家在地面上
+                this.isGrounded = true;
                 break;
             }
         }
