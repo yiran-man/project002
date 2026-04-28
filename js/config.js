@@ -38,10 +38,11 @@ const Config = {
         WIDTH: 24,
         HEIGHT: 32,
         SPEED: 4,
-        JUMP_FORCE: -12,
+        JUMP_FORCE: -15,
         GRAVITY: 0.5,
-        MAX_FALL_SPEED: 10,
-        INITIAL_LIVES: 3
+        MAX_FALL_SPEED: 12,
+        INITIAL_LIVES: 3,
+        MAX_JUMPS: 2
     },
     
     // 敌人配置
