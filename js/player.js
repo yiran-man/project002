@@ -26,6 +26,11 @@ class Player {
         this.isAlive = true;
         this.isMoving = false;
         
+        // 二段跳相关
+        this.maxJumps = Config.PLAYER.MAX_JUMPS;
+        this.remainingJumps = this.maxJumps;
+        this.jumpPressed = false; // 用于防止持续按住跳跃键
+        
         // 动画状态
         this.facing = 1; // 1: 右, -1: 左
         this.animationFrame = 0;
@@ -60,6 +65,10 @@ class Player {
         this.isAlive = true;
         this.isMoving = false;
         
+        // 重置二段跳状态
+        this.remainingJumps = this.maxJumps;
+        this.jumpPressed = false;
+        
         // 重置动画状态
         this.facing = 1;
         this.animationFrame = 0;
@@ -81,6 +90,8 @@ class Player {
                 this.y = y * map.tileSize - this.height;
                 // 标记玩家在地面上
                 this.isGrounded = true;
+                // 重置跳跃次数
+                this.remainingJumps = this.maxJumps;
                 break;
             }
         }
@@ -93,6 +104,9 @@ class Player {
         if (!this.isAlive) {
             return;
         }
+        
+        // 保存之前的落地状态，用于检测刚刚落地
+        const wasGrounded = this.isGrounded;
         
         // 处理水平移动输入
         this.handleHorizontalInput(input);
@@ -109,6 +123,13 @@ class Player {
         
         // 移动并处理碰撞
         Physics.moveAndCollide(this, map, deltaTime);
+        
+        // 检查是否刚刚落地（从空中落到地面）
+        if (!wasGrounded && this.isGrounded) {
+            // 刚刚落地，重置跳跃次数
+            this.remainingJumps = this.maxJumps;
+            this.jumpPressed = false;
+        }
         
         // 限制玩家在地图边界内
         Physics.constrainToMap(this, map);
@@ -144,10 +165,23 @@ class Player {
      * 处理跳跃输入
      */
     handleJumpInput(input) {
-        // 只有在地面上才能跳跃
-        if (input.isJumpPressed() && this.isGrounded) {
-            this.jump(false);
+        // 获取当前跳跃键状态
+        const isJumpPressedNow = input.isJumpPressed();
+        
+        // 检测跳跃键是否刚刚被按下（从松开到按下）
+        if (isJumpPressedNow && !this.jumpPressed) {
+            // 检查是否还有剩余跳跃次数
+            if (this.remainingJumps > 0) {
+                // 执行跳跃
+                this.jump(false);
+                
+                // 减少剩余跳跃次数
+                this.remainingJumps--;
+            }
         }
+        
+        // 更新跳跃键状态
+        this.jumpPressed = isJumpPressedNow;
     }
     
     /**
